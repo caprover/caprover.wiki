@@ -5,8 +5,11 @@ If you don't see any errors, then try `curl localhost:3000 -v`. If successful, i
 
 ### How to stop and remove Captain?
 Captain uses docker swarm to support clustering and restarting containers if they stop. That's why it keeps re-appearing. Try this:
+
 `docker service rm $(docker service ls -q)`
+
 then
+
 `docker swarm leave --force`
 
 
