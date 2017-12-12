@@ -6,11 +6,11 @@
 # Details
 [[Getting-Started]]
 
-[[HTTPS-for-Captain-%26amp%3B-Apps]]
+[[HTTPS-for-Captain-and-Apps]]
 
 [[Monitoring]]
 
-[[Server Clustering App Scaling]]
+[[Server-Clustering-and-App-Scaling]]
 
 # Troubleshooting
-[[Help-&-Troubleshooting]]
+[[Troubleshooting]]
