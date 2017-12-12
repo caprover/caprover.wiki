@@ -4,7 +4,9 @@
 [[Getting Started]]
 
 # Details
-[[Getting-Started]]
+[[Captain-Definition-File]]
+
+[[Domains-and-DNS]]
 
 [[HTTPS-for-Captain-and-Apps]]
 
