@@ -4,13 +4,13 @@
 [[Getting Started]]
 
 # Details
-[[Domains & DNS]]
+[[Getting-Started]]
 
-[[HTTPS for Captain & Apps]]
+[[HTTPS-for-Captain-&-Apps]]
 
 [[Monitoring]]
 
 [[Server Clustering App Scaling]]
 
 # Troubleshooting
-[[Help Troubleshooting]]
+[[Help-&-Troubleshooting]]
