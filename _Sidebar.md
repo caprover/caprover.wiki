@@ -6,7 +6,7 @@
 # Details
 [[Getting-Started]]
 
-[[HTTPS-for-Captain-&-Apps]]
+[[HTTPS-for-Captain-%26amp%3B-Apps]]
 
 [[Monitoring]]
 
