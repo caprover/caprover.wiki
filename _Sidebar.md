@@ -17,6 +17,6 @@
 # Troubleshooting & More Help
 [[Server-Purchase]]
 
-[[Troubleshooting]]
-
 [[Firewall]]
+
+[[Troubleshooting]]
