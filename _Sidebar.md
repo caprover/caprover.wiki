@@ -14,5 +14,7 @@
 
 [[Server-Clustering-and-App-Scaling]]
 
-# Troubleshooting
+# Troubleshooting & More Help
+[[Server-Purchase]]
 [[Troubleshooting]]
+[[Firewall]]
