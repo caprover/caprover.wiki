@@ -14,6 +14,8 @@
 
 [[Server-Clustering-and-App-Scaling]]
 
+[[Run-Locally]]
+
 # Troubleshooting & More Help
 [[Server-Purchase]]
 
