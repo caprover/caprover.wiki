@@ -29,7 +29,7 @@ You will see a bunch of outputs on your screen. Once the Captain is initialized,
 
 # Step 2: Connect Root Domain
 
-Let's say you own `mydomain.com`. You can set `*.something.mydomain.com` as an `A-record` in your DNS settings to point to the IP address of the server where you installed Captain. If you need help with this, see <a href="#setup-domain-and-dns">Domain and DNS</a>. Note that it can take several hours for this change to take into effect. It will show up like this in your DNS configs:
+Let's say you own `mydomain.com`. You can set `*.something.mydomain.com` as an `A-record` in your DNS settings to point to the IP address of the server where you installed Captain. Note that it can take several hours for this change to take into effect. It will show up like this in your DNS configs:
 - **TYPE**: A record
 - **HOST**: `*.something`
 - **POINTS TO**: (IP Address of your server)
