@@ -6,6 +6,8 @@
 # Details
 [[Captain-Definition-File]]
 
+[[Deployment-Methods]]
+
 [[HTTPS-for-Captain-and-Apps]]
 
 [[Monitoring]]
