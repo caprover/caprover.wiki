@@ -7,6 +7,39 @@ Linode for example is notorious for [this kind of problem](https://github.com/do
 
 If you don't see any errors when your ran `docker service ps captain-captain --no-trunc`, then try `curl localhost:3000 -v`. If successful, it's probably your firewall that's blocking the connection. See firewall section in wiki.
 
+### Cannot run on local machine
+Again, there is a ton of reasons for this, depending on error your solution is different. For example, if you get the following error:
+
+```
+Captain Starting ...
+Installing Captain Service ...
+December 18th 2017, 11:51:11.295 pm    Starting swarm at 34.232.18.13:2377
+Installation failed.
+{ Error: (HTTP code 400) bad parameter - must specify a listening address because the address to advertise is not recognized as a system address, and a system's IP address to use could not be uniquely identified
+    at /usr/src/app/node_modules/docker-modem/lib/modem.js:254:17
+    at getCause (/usr/src/app/node_modules/docker-modem/lib/modem.js:284:7)
+    at Modem.buildPayload (/usr/src/app/node_modules/docker-modem/lib/modem.js:253:5)
+    at IncomingMessage.<anonymous> (/usr/src/app/node_modules/docker-modem/lib/modem.js:229:14)
+    at emitNone (events.js:110:20)
+    at IncomingMessage.emit (events.js:207:7)
+    at endReadableNT (_stream_readable.js:1057:12)
+    at _combinedTickCallback (internal/process/next_tick.js:138:11)
+    at process._tickCallback (internal/process/next_tick.js:180:9)
+  reason: 'bad parameter',
+  statusCode: 400,
+  json:
+   { message: 'must specify a listening address because the address to advertise is not recognized as a system address, and a system\'s IP address to use could not be uniquely identified' } }
+```
+You can try this:
+
+```
+docker run -e "MAIN_NODE_IP_ADDRESS=192.168.1.2" -v /var/run/docker.sock:/var/run/docker.sock dockersaturn/captainduckduck
+```
+
+and replace `192.168.1.2` with your own local IP.
+
+
+
 ### How to stop and remove Captain?
 Captain uses docker swarm to support clustering and restarting containers if they stop. That's why it keeps re-appearing. Try this:
 
