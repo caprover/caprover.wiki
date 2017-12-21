@@ -19,15 +19,25 @@ To make this app, let's assume we decided to have the following components:
 - NodeJS WebApp: (including static assets, frontend app and API)
 - PHP Image Upload app - where we can make a POST request to save a photo on disk
 - MongoDB where we can store upload information (tags, upload date and etc)
-- PYTHON An Image Processing service where we can make a POST request to know whether the image is a HOTDOG or NOT HOTDOG
+- PYTHON An Image Recognition service where we can make a POST request to know whether the image is a HOTDOG or NOT HOTDOG
 
 ## Persistence or Not
 CaptainDuckDuck allows you to indicate whether your app/database/service has persistence data or not. Apps with persistence can have "persistent directories". These directories will be preserved if your app crashes and Captain starts a new instance of that app. All other directories will get wiped and reset to their default state if the application crashes and Captain starts a new instance of the app. In our example:
 - WebApp: DOES NOT have/need any persistency.
 - Image Upload App: Needs a persistent directory where images get saved on disk (for example, `/uploaded_files`)
 - MongoDB. Of course, this needs persistency (where we store information), we don't want to lose database, just because our MongoDB crashed or our server got restarted.
-- PYTHON Image Processing app. This one does not need to save any data on disk. It simply receives an image, does some image processing and let the client know whether the image was HOTDOG or NOT HOTDOG
+- PYTHON Image Recognition app. This one does not need to save any data on disk. It simply receives an image, does some image processing and let the client know whether the image was HOTDOG or NOT HOTDOG
 
 ## Creating Services:
 - NodeJS Web app: after your write this app, you simply create a webapp and name it `my-webapp` on Captain, you DO NOT check the persistency checkbox and you deploy your app.
-- Image Upload app: similar to webapp described above, but we'll check the persistency check box when creating the app. After that, we go to app details page and add a persistent directory, the path of the directory is where your app stores images. This depends on your app, in our example, let's assume it is `/uploaded_files`
+- Image Upload app: similar to webapp described above, but we'll check the persistency check box when creating the app. Name this app `image-uploader`. After that, we go to app details page and add a persistent directory, the path of the directory is where your app stores images. This depends on your app, in our example, let's assume it is `/uploaded_files`
+- MongoDB: we'll use the one-click app installer to create an instance of MongoDB. We'll name this container `my-mongodb`. When the container (database) is created, you can go to the details page and you'll see that Captain automatically assigned some persistent directories to this container. This is where MongoDB saves its data.
+- Python Image Recognition app: Again, create a new app on Captain. We do not need to set persistency for this app as it does not save any information on disk. Let's name this app `image-processor`. 
+
+
+## Internal Access
+In order for your web-app to work. It needs to be able to talk to MongoDB instance, image uploader, and image processor. You can simply add a `srv-captain--` prefix to the name of the container if you want to access it from another container. For example in order to connect to your MongoDB instance which we name `my-mongodb`, you can add the following line to your NodeJS application (using mongoose library)
+```
+mongoose.connect("mongodb://srv-captain--my-mongodb/mydatabase", { useMongoClient: true });
+```
+Of course, you can add username and password
