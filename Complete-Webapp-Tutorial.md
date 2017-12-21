@@ -1,0 +1,33 @@
+WORK IN PROGRESS
+
+We want to make a webapp equivalent of HOTDOG or NOT HOTDOG:
+
+https://www.theverge.com/2017/6/26/15876006/hot-dog-app-android-silicon-valley
+
+## App Description
+Assume we want to create a webapp that shows a list of photos with a line describing whether the image is a hotdog or not hotdog, something like this:
+
+- <IMAGE> Tags: Hotdog, Upload date: 2017-11-12
+- <ANOTHER IMAGE> Tags: NOT Hotdog, Upload date: 2017-07-08
+- <ANOTHER IMAGE> Tags: Hotdog, Upload date: 2017-07-07
+- ....
+
+Anyone can upload and image, and our very smart Artificial Intelligence tags that image with HOTDOG or NOT-HOTDOG, then we save that image on server and we also save upload date and tags in the database.
+
+## App Architecture
+To make this app, let's assume we decided to have the following components:
+- NodeJS WebApp: (including static assets, frontend app and API)
+- PHP Image Upload app - where we can make a POST request to save a photo on disk
+- MongoDB where we can store upload information (tags, upload date and etc)
+- PYTHON An Image Processing service where we can make a POST request to know whether the image is a HOTDOG or NOT HOTDOG
+
+## Persistence or Not
+CaptainDuckDuck allows you to indicate whether your app/database/service has persistence data or not. Apps with persistence can have "persistent directories". These directories will be preserved if your app crashes and Captain starts a new instance of that app. All other directories will get wiped and reset to their default state if the application crashes and Captain starts a new instance of the app. In our example:
+- WebApp: DOES NOT have/need any persistency.
+- Image Upload App: Needs a persistent directory where images get saved on disk (for example, `/uploaded_files`)
+- MongoDB. Of course, this needs persistency (where we store information), we don't want to lose database, just because our MongoDB crashed or our server got restarted.
+- PYTHON Image Processing app. This one does not need to save any data on disk. It simply receives an image, does some image processing and let the client know whether the image was HOTDOG or NOT HOTDOG
+
+## Creating Services:
+- NodeJS Web app: after your write this app, you simply create a webapp and name it `my-webapp` on Captain, you DO NOT check the persistency checkbox and you deploy your app.
+- Image Upload app: similar to webapp described above, but we'll check the persistency check box when creating the app. After that, we go to app details page and add a persistent directory, the path of the directory is where your app stores images. This depends on your app, in our example, let's assume it is `/uploaded_files`
