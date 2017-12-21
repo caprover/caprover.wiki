@@ -12,7 +12,7 @@ Assume we want to create a webapp that shows a list of photos with a line descri
 - <ANOTHER IMAGE> Tags: Hotdog, Upload date: 2017-07-07
 - ....
 
-Anyone can upload and image, and our very smart Artificial Intelligence tags that image with HOTDOG or NOT-HOTDOG, then we save that image on server and we also save upload date and tags in the database.
+Anyone can upload images, and our very smart Artificial Intelligence tags that image with HOTDOG or NOT-HOTDOG, then we save that image on server and we also save upload date and tags in the database.
 
 ## App Architecture
 To make this app, let's assume we decided to have the following components:
