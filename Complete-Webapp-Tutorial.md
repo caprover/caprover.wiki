@@ -40,4 +40,7 @@ In order for your web-app to work. It needs to be able to talk to MongoDB instan
 ```
 mongoose.connect("mongodb://srv-captain--my-mongodb/mydatabase", { useMongoClient: true });
 ```
-Of course, you can add username and password
+Of course, you can add username and password to the URI, see here for example:
+https://stackoverflow.com/questions/7486623/mongodb-password-with-in-it
+
+This is the same for other services, if you want to upload an image to your image uploader service you can just access it via `http://srv-captain--imageuploader`
