@@ -21,6 +21,25 @@ To make this app, let's assume we decided to have the following components:
 - MongoDB where we can store upload information (tags, upload date and etc)
 - PYTHON An Image Recognition service where we can make a POST request to know whether the image is a HOTDOG or NOT HOTDOG
 
+```
+                        +---------------------+
+                        |                     |
+                        |   NodeJS Webapp     |
+                        |                     |
+        +---------------+------------+--------+-----------------+
+        |                            |                          |
+        |                            |                          |
+        |                            |                          |
+        |                            |                          |
+        |                            |                          |
++-------v-----------+     +----------v----------+   +-----------v---+
+|                   |     |                     |   |               |
+| PHP File Uploader |     | Python ImageDetector|   |    MongoDB    |
+|                   |     |                     |   |               |
++-------------------+     +---------------------+   +---------------+
+
+```
+
 ## Persistence or Not
 CaptainDuckDuck allows you to indicate whether your app/database/service has persistence data or not. Apps with persistence can have "persistent directories". These directories will be preserved if your app crashes and Captain starts a new instance of that app. All other directories will get wiped and reset to their default state if the application crashes and Captain starts a new instance of the app. In our example:
 - WebApp: DOES NOT have/need any persistency.
