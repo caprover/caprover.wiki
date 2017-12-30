@@ -8,6 +8,8 @@
 
 [[Deployment-Methods]]
 
+[[App-Configuration]]
+
 [[HTTPS-for-Captain-and-Apps]]
 
 [[Monitoring]]
