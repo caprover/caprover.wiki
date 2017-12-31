@@ -1,3 +1,4 @@
+## Config Customization
 Although CaptainDuckDuck automatically manages everything about routing HTTP requests to your apps, there might still be some special config values that you want to manually tweak. It can be special caching logic for special file type or route, timeout customization, max body size and many more parameters that you can manually adjust via nginx.
 
 CaptianDuckDuck enables you to manually adjust these parameters and have fully customized config files. There are three areas that you can adjust parameters:
@@ -5,5 +6,5 @@ CaptianDuckDuck enables you to manually adjust these parameters and have fully c
 - CaptainDuckDuck Config File (`/etc/nginx/conf.d/captain-root.conf`). This is the config file that you, the developer, will interact with when you visit `captain.root.domain.com`. Typically, you shouldn't need to modify this file. But if you need to, you can modify it in web dashboard > settings
 - Application Specific Config File (`/etc/nginx/conf.d/captain.conf`). This is where you can change application specific settings. Let's say, you have a video uploader app where you want to allow incoming body size to be 1GB. You can do so, by going to web dashboard > Apps > Apps Edit and manually change this parameter. Note that any change that you make is only applied to this specific app, all other apps will use the default config.
 
-
+## Custom Files and Directories
 On top of config customization, you might need to use some files in your nginx container, things such as custom SSL certs, specific static assets and etc. Since in CaptainDuckDuck instance, everything (including nginx) is sitting in a separate container, you'll need to map a directory from your host to the container. Captain already did that for you. The directory `/captain/nginx-shared` in your server is available in your nginx container as `/nginx-shared`. Let's say you place a custom SSL cert in that folder and call it `/captain/nginx-shared/custom-cert.pem`. In order to reference that file in your nginx config, you'll use `/nginx-shared/custom-cert.pem`
