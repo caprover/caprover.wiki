@@ -44,7 +44,9 @@ Advanced Version
  }
 ```
 
-Even if you don't know anything about Docker, you can get an idea what this does.
+Even if you don't know anything about Docker, you can get an idea what this does. Some examples of advaced methods:
+- PHP Composer: https://github.com/githubsaturn/captainduckduck/issues/94
+- Meteor: https://github.com/githubsaturn/meteor-captainduckduck/blob/master/captain-definition
 
 **IMPORANT NOTE:** Captain generates a dockerfile and puts it besides a directory named `src` where your source code sits. So if in your normal dockerfile, you have `COPY ./somefile /usr/app`, you will have to change it to `COPY ./src/somefile /usr/app` otherwise deploy would fail.
 
