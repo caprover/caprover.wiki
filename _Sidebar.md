@@ -10,6 +10,8 @@
 
 [[App-Configuration]]
 
+[[NGINX-Customization]]
+
 [[HTTPS-for-Captain-and-Apps]]
 
 [[Monitoring]]
