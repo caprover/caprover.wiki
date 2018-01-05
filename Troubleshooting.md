@@ -7,6 +7,13 @@ Linode for example is notorious for [this kind of problem](https://github.com/do
 
 If you don't see any errors when your ran `docker service ps captain-captain --no-trunc`, then try `curl localhost:3000 -v`. If successful, it's probably your firewall that's blocking the connection. See firewall section in wiki.
 
+### Successful Deploy but gateway error!
+This applies to you if:
+- You have been able to setup your server and access it via `captain.rootdomain.example.com`.
+- You have been able to deploy one of the samples apps (see [here](https://github.com/githubsaturn/captainduckduck/tree/master/captain-sample-apps)) successfully and it worked.
+- You tried to deploy your own application and it deployed successfully, but when you try to access it via `yourappname.root.example.com` you get a 502 error.
+In this case, it means that your setup is correct and the docker build was successful. So the most common case is that you are binding to a custom port, not port 80. See here for the fix: https://github.com/githubsaturn/captainduckduck/issues/101
+
 ### Cannot run on local machine
 Again, there is a ton of reasons for this, depending on error your solution is different. For example, if you get the following error:
 
