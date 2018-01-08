@@ -1,5 +1,3 @@
-WORK IN PROGRESS
-
 We want to make a webapp equivalent of HOTDOG or NOT HOTDOG:
 
 https://www.theverge.com/2017/6/26/15876006/hot-dog-app-android-silicon-valley
