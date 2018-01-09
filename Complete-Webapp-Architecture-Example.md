@@ -1,4 +1,4 @@
-We want to make a webapp equivalent of HOTDOG or NOT HOTDOG:
+We want to make a webapp version of HOTDOG or NOT HOTDOG:
 
 https://www.theverge.com/2017/6/26/15876006/hot-dog-app-android-silicon-valley
 
