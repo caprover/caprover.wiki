@@ -6,15 +6,18 @@ Your Pizza app is doing great and you are getting thousands of hits on your webs
 
 Wow! Your Pizza app is really popular! You have 3 instances of your app running on the same server, RAM and CPU are almost maxed out. You need to get a second server. How do you connect the servers? Captain does that for you ;-) You simply get a server with Docker installed on it, similar to what you did for the original Captain server.
 
-At this point, you have IP address of your new server, IP address of your main Captain node, username of your remote server (root is required for Docker use), private SSH key. Now, go to the "Nodes" section of Captain, enter the values and click on Join Cluster. Done! You now have a real cluster of your own! You can now change the instance count to 6, and Captain will spin up some instances on the other server for you, also automatically load balances the request and creates new instances if one machine dies.
+At this point, you have to enter the following information:
+- Captain IP Address (as seen by remote): this is the IP address of your first server
+- Remote IP Address (as seen by Captain): this is the IP address of your second server
+- Remote Username: Note that unless you have a custom setup, this should be `root`
+- Private SSH key: this is the SSH key that you use to SSH to your second server. On Linux, it's on `/home/yourusername/.ssh/id_rsa`
+- Node type: this describes what the role of the new server is. Use `worker` if you're new to Docker, for more details, read https://docs.docker.com/engine/swarm/how-swarm-mode-works/nodes/
 
-Note on worker / manager nodes. Rule of thumb is you keep your manager count as an odd number:
-- 2 machines: main machine manager, the other machine worker
-- 3 machines: either one manager, two workers, or 3 managers
-- 4 machines: either one manager, two workers, or 3 managers and one worker
+ IP address of your new server, IP address of your main Captain node, username of your remote server (root is required for Docker use), private SSH key. Now, go to the "Nodes" section of Captain, enter the values and click on Join Cluster. Done! You now have a real cluster of your own! You can now change the instance count to 6, and Captain will spin up some instances on the other server for you, also automatically load balances the request and creates new instances if one machine dies.
 
-For more details, see this link:
-https://docs.docker.com/engine/swarm/how-swarm-mode-works/nodes/
+The leader node is a manager who's been elected as Leader. This is the node where Captain and main services such as nginx and Certbot (Let's Encrypt) will be running on. All your apps automatically get distributed to nodes by docker swarm.
+
+
 
 Note: for cluster mode you will need to setup a Docker Registry.
 
