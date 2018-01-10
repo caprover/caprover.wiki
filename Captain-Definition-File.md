@@ -60,6 +60,7 @@ https://docs.docker.com/engine/userguide/eng-image/dockerfile_best-practices/
 
 
 #### Supported version tags for built-in languages:
+NOTE: Versions get pulled from official repositories at runtime, therefore you do not need to update your Captain in order to use a new version of NodeJS. For example, see here: https://hub.docker.com/_/node/
 
 ```
 node/
