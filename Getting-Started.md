@@ -12,7 +12,7 @@ _**CPU Architecture**:_ Although CaptainDuckDuck source code is compatible with 
 
 _**Recommended Stack**:_ CaptainDuckDuck is tested on Ubuntu 16.04 and Docker 17.06. If you're using CaptainDuckDuck on a different OS, you might want to look at https://docs.docker.com/engine/userguide/storagedriver/selectadriver/#supported-storage-drivers-per-linux-distribution.
 
-_**Minimum RAM**:_ Note that the build process sometimes consumes too much RAM, and 512MB RAM that come with $5 instances on DigitalOcean might not be enough (see https://github.com/githubsaturn/captainduckduck/issues/28). To be safe, $10/month instances with 1GB RAM is recommended. Also, it's worth mentioning that if you are interested in a $5 instance, you can try www.vultr.com as they offer 1GB servers for $5.
+_**Minimum RAM**:_ Note that the build process sometimes consumes too much RAM, and 512MB RAM might not be enough (see https://github.com/githubsaturn/captainduckduck/issues/28). Most providers offer a minimum of 1GB RAM on $5 instance including DigitalOcean, Vultr, Scaleway, Linode, SSD Nodes and etc.
 
 You can install Captain on your laptop which is behind NAT (your router) for testing purposes, but it requires some special setup, like port forwarding. 
 
