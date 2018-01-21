@@ -14,7 +14,7 @@ This applies to you if:
 - You tried to deploy your own application and it deployed successfully, but when you try to access it via `yourappname.root.example.com` you get a 502 error.
 
 If all above points are correct, this is how to troubleshoot:
-- SSH to your server and view your application logs. Make sure it hasn't crashed and it's running. To view logs, please see the section at the end of this page "How to view my application's log"
+- SSH to your server and view your application logs. Make sure it hasn't crashed and it's running. To view logs, please see the section at the end of this page "[How to view my application's log](#how-to-view-my-applications-log)"
 - If you application logs show that your application is running, the most common case is that your application is binding to a custom port, not port 80. See here for the fix: https://github.com/githubsaturn/captainduckduck/issues/130
 
 ### Cannot run on local machine
