@@ -52,7 +52,7 @@ and replace `192.168.1.2` with your own local IP.
 ### How to view my application's log?
 Your application is deployed as a Docker service. For example, if your app name in captain is `my-app` you can view your logs by connecting to your server via SSH and run the following command:
 ```
-docker service logs srv-captain-my-app --since 60m --follow
+docker service logs srv-captain--my-app --since 60m --follow
 ```
 
 Note that Docker service name is prefixed with `srv-captain--`. Also, you can replace 60m with 10m to view last 10 minutes.
