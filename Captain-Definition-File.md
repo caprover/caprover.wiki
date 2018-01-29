@@ -44,7 +44,7 @@ Advanced Version
  }
 ```
 
-You can use [this tool](https://output.jsbin.com/zehunuwoqe) to convert your `Dockerfile` to `captain-definition` file easily
+You can use [this tool](https://githubsaturn.github.io/dockerfile-to-captain/) to convert your `Dockerfile` to `captain-definition` file easily
 
 Even if you don't know anything about Docker, you can get an idea what this does. Some examples of advaced methods:
 - PHP Composer: https://github.com/githubsaturn/captainduckduck/issues/94
