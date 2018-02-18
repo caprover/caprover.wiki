@@ -57,6 +57,11 @@ docker service logs srv-captain--my-app --since 60m --follow
 
 Note that Docker service name is prefixed with `srv-captain--`. Also, you can replace 60m with 10m to view last 10 minutes.
 
+### How to restart CaptainDuckDuck
+If your CaptainDuckDuck is not behaving well, you can try force restarting CaptainDuckDuck using:
+```
+docker service update captain-captain --force
+```
 
 ### How to stop and remove Captain?
 Captain uses docker swarm to support clustering and restarting containers if they stop. That's why it keeps re-appearing. Try this:
