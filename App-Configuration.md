@@ -12,7 +12,13 @@ The main limitation of apps with Persistent Data is that they cannot be run as m
 
 Note that NOT ALL DIRECTORIES will be treated as persistent directories. After you created the app as an app with persistent data, you'll have to define directories that you want to be persistent in the app details page on web dashboard. You can let CaptainDuckDuck manage the stored directories for you, in that case, they will be placed in `/var/lib/docker/volumes/YOUR_VOLUME_NAME/_data`. Alternatively, you can set specific path on your host machine to be mapped to a directory in your container. For example, you can map `/var/usr` on your server to `/my-host-usr-something` in your container. This way you can save a file in your container at `/my-host-usr-something/myfile.txt` and the file will be available on your server at `/var/usr/myfile.txt`. If you choose to use this option (specifying a specific host path), you'll have to make sure that the path already exists in your host before assigning it.
 
-
+### Removing Persistent Apps: 
+Persistent directories need to be manually removed after you remove an app from Captain dashboard. This is to avoid accidential delete of important data. To delete persisten directories, depending on the type of persistent directories, steps are different:
+- Volumes (persistent directories mapped to a label):
+![Volumes](http://i67.tinypic.com/2w7o0o0.png)
+For this type, you need to run `docker volume ls` to see the names of the volumes, and then run `docker volume rm NAME_OF_VOLUME` to remove the volume
+- Mapped directories on host: these are directories from your server that are mapped to a directory in your container (app). To remove them, simply remove the directory from your server via `rm -rf /path/to/directory`
+![mapped](http://i63.tinypic.com/2h4e07s.png)
 
 ### Non-Persistent Apps: 
 Generally speaking, anything that does not directly stores data on disk can be made non-persistent. You should always prefer to have non-persistent apps as they are much more flexible. Let's say you have multiple servers, if a server becomes unhealthly, all "non-persistent" apps on that server will automatically get moved to other servers whereas persistent apps are locked down to that server due to some data that they saved on that server.
