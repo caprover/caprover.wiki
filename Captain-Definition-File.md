@@ -43,6 +43,7 @@ Advanced Version
                     ]
  }
 ```
+## Convert Dockerfile to captain-definition:
 
 You can use [this tool](https://githubsaturn.github.io/dockerfile-to-captain/) to convert your `Dockerfile` to `captain-definition` file easily. This [NodeJS script](https://github.com/githubsaturn/captainduckduck/issues/214)  is also for the same purpose, except, it automatically adds `.src/` to the `COPY` lines.
 
