@@ -44,9 +44,9 @@ Advanced Version
  }
 ```
 
-You can use [this tool](https://githubsaturn.github.io/dockerfile-to-captain/) to convert your `Dockerfile` to `captain-definition` file easily
+You can use [this tool](https://githubsaturn.github.io/dockerfile-to-captain/) to convert your `Dockerfile` to `captain-definition` file easily. This [NodeJS script](https://github.com/githubsaturn/captainduckduck/issues/214)  is also for the same purpose, except, it automatically adds `.src/` to the `COPY` lines.
 
-Even if you don't know anything about Docker, you can get an idea what this does. Some examples of advaced methods:
+Even if you don't know anything about Docker, you can get an idea what this does. Some examples of advanced methods:
 - PHP Composer: https://github.com/githubsaturn/captainduckduck/issues/94
 - Meteor: https://github.com/githubsaturn/meteor-captainduckduck/blob/master/captain-definition
 
