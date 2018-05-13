@@ -53,7 +53,7 @@ var preDeployFunction = function (captainAppObj, dockerUpdateObject) {
 	return Promise.resolve()
 		.then(function(){
 
-		    dockerUpdateObject.TaskTemplate.ContainerSpec.Label[uuid()] = app.deployedVersion;
+		    dockerUpdateObject.TaskTemplate.ContainerSpec.Label[uuid()] = captainAppObj.deployedVersion;
 		    return dockerUpdateObject;
 		});
 };
