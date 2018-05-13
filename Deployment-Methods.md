@@ -27,4 +27,19 @@ On Bitbucket, webhooks can be added here:
 
 
 ## Post Deploy Script
-TBD
+This script will run right before your container (i.e. app) gets updated due to a configuration change or app deploy. In this script, you can modify the Docker service object, invoke an HTTP call, and literally do anything. The template for this script is:
+```
+var preDeployFunction = function (captainAppObj, dockerUpdateObject) {
+	return Promise.resolve()
+		.then(function(){
+
+		    // Do something in a Promise form
+
+		    // In the end, return the "possibly-modified" dockerUpdateObject
+		    return dockerUpdateObject;
+		});
+};
+
+```
+
+Note that `captainAppObj`, is the app object as saved in `/captain/config.conf` file, and `dockerUpdateObject` is the service update object that is being passed to Docker to update the service (environmental vars, image version and etc). This object is as per [Docker docs].(https://docs.docker.com/engine/api/v1.30/#operation/ServiceUpdate)
