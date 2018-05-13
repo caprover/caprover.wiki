@@ -10,6 +10,8 @@
 
 [[App-Configuration]]
 
+[[One-Click-Apps]]
+
 [[NGINX-Customization]]
 
 [[HTTPS-for-Captain-and-Apps]]
