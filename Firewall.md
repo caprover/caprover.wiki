@@ -10,3 +10,5 @@ Captain uses:
 - 996  TCP for secure HTTPS connections specific to Docker Registry
 
 Or simply disable firewall entirely. In case of an ubuntu server, run `ufw disable`.
+
+Also, if you are using Port Mapping to allow external connections, for example from your laptop to a MySQL instance on Captain, you will have to add the corresponding port to the exclusion as well.
