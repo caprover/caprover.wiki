@@ -43,3 +43,19 @@ var preDeployFunction = function (captainAppObj, dockerUpdateObject) {
 ```
 
 Note that `captainAppObj`, is the app object as saved in `/captain/config.conf` file, and `dockerUpdateObject` is the service update object that is being passed to Docker to update the service (environmental vars, image version and etc). This object is as per [Docker docs].(https://docs.docker.com/engine/api/v1.30/#operation/ServiceUpdate)
+
+Since this script will be executed in CaptainDuckDuck process, you'll get access to all node dependecies that CaptainDuckDuck has, see [here](https://github.com/githubsaturn/captainduckduck/blob/master/app-backend/package.json). For example, the following script injects a UUID mapped to the deployed version to service label with every update:
+
+```
+var uuid = require('uuid/v4');
+
+var preDeployFunction = function (captainAppObj, dockerUpdateObject) {
+	return Promise.resolve()
+		.then(function(){
+
+		    dockerUpdateObject.TaskTemplate.ContainerSpec.Label[uuid()] = app.deployedVersion;
+		    return dockerUpdateObject;
+		});
+};
+
+```
