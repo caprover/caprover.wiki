@@ -15,7 +15,16 @@ This applies to you if:
 
 If all above points are correct, this is how to troubleshoot:
 - SSH to your server and view your application logs. Make sure it hasn't crashed and it's running. To view logs, please see the section at the end of this page "[How to view my application's log](#how-to-view-my-applications-log)"
-- If you application logs show that your application is running, the most common case is that your application is binding to a custom port, not port 80. See here for the fix: https://github.com/githubsaturn/captainduckduck/issues/130
+- If you application logs show that your application is running, the most common case is that your application is binding to a custom port, not port 80. See here for [the fix](https://github.com/githubsaturn/captainduckduck/issues/130) .
+
+### Want to customize a captain dashboard URL (or any other constants)
+You can customize any constant defined in [CaptainConstants](https://github.com/githubsaturn/captainduckduck/blob/master/app-backend/src/utils/CaptainConstants.js) by adding a JSON file to `/captain/constants.conf`. For example, to change `defaultMaxLogSize`, the content of `/captain/constants.conf` will be:
+```
+{
+ "defaultMaxLogSize":"128m"
+}
+```
+
 
 ### Cannot run on local machine
 Again, there is a ton of reasons for this, depending on error your solution is different. For example, if you get the following error:
