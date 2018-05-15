@@ -22,13 +22,15 @@ If you get your server from DigitalOcean, you can select a server with "pre-inst
 https://docs.docker.com/engine/installation
 
 
-# Step 1: Captain Installation
-
-Prerequisite: some server providers have strict firewall settings. To disable firewall:
-Ubuntu:
+#### D) Disable Firewall
+Some server providers have strict firewall settings. To disable firewall on Ubuntu:
 ```bash
 ufw disable
 ```
+
+
+
+# Step 1: Captain Installation
 
 Just run the following line, sit back and enjoy!
 ```bash
