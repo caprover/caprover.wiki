@@ -24,6 +24,12 @@ https://docs.docker.com/engine/installation
 
 # Step 1: Captain Installation
 
+Prerequisite: some server providers have strict firewall settings. To disable firewall:
+Ubuntu:
+```bash
+ufw disable
+```
+
 Just run the following line, sit back and enjoy!
 ```bash
  mkdir /captain && docker run -v /var/run/docker.sock:/var/run/docker.sock dockersaturn/captainduckduck
