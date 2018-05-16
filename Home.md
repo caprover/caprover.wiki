@@ -7,7 +7,7 @@ CaptainDuckDuck is designed to help you setup a server(/s) with Docker swarm, ng
 
 In other words, CaptainDuckDuck is just a deployment helper. It either exposes a property used by its backing structure (nginx and Docker), or allows you to manually customize it. For example, environmental variables for your app can be set using CaptainDuckDuck dashboard. But CPU/RAM limits for your apps are currently not supported via CaptainDuckDuck. You can manually change these values using plain Docker commands and CaptainDuckDuck respects your change and does not modify it at all. Read more about it [here](https://docs.docker.com/engine/reference/commandline/service_update/#options).
 
-Similarly, you can modify nginx detailed configs, read here: https://github.com/githubsaturn/captainduckduck/wiki/NGINX-Customization
+Similarly, you can modify nginx detailed configs, read [here](https://github.com/githubsaturn/captainduckduck/wiki/NGINX-Customization).
 
 
 ## Captain Workflow in One Picture
