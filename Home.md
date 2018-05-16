@@ -5,7 +5,7 @@
 ## Captain Design Principle
 CaptainDuckDuck is designed to help you setup a server(/s) with Docker swarm, nginx, Let's Encrypt in a matter of few minutes. It is lightweight and so non-intrusive that after you deploy your apps, you can completely remove CaptainDuckDuck from your servers and your users won't even notice anything.
 
-In other words, CaptainDuckDuck is just a deployment helper. It either exposes a property used by its backing structure (nginx and Docker), or allows you to manually customize it. For example, environmental variables for your app can be set using CaptainDuckDuck dashboard. But CPU/RAM limits for your apps are currently not supported via CaptainDuckDuck. You can manually change these values using plain Docker commands and CaptainDuckDuck respects your change and does not modify it at all. For example, you can update your Docker service to limit its RAM/CPU usage. Read more about it [here](https://docs.docker.com/engine/reference/commandline/service_update/#options).
+In other words, CaptainDuckDuck is just a deployment helper. It either exposes a property used by its backing structure (nginx and Docker), or allows you to manually customize it. For example, environmental variables for your app can be set using CaptainDuckDuck dashboard. But CPU/RAM limits for your apps are currently not supported via CaptainDuckDuck. You can manually change these values using plain Docker commands and CaptainDuckDuck respects your change and does not modify it at all. Read more about it [here](https://docs.docker.com/engine/reference/commandline/service_update/#options).
 
 Similarly, you can modify nginx detailed configs, read here: https://github.com/githubsaturn/captainduckduck/wiki/NGINX-Customization
 
