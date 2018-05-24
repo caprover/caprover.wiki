@@ -2,7 +2,7 @@
 
 [![YouTube](https://raw.githubusercontent.com/githubsaturn/captainduckduck/master/graphics/screenshots.gif)](https://www.youtube.com/watch?v=XDrTmGSDW3s)
 
-## New Home For Docs:
+## All documentation is moved to:
 
 https://CaptainDuckDuck.com
 
